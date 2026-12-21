@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>TargetMed Immo</title>
-<meta name="claude:search" content="Prototype de portail d'annonces immobilières TargetMed Immo, consacré au Maroc, pour les résidents, les Marocains résidant à l'étranger et les acheteurs étrangers. On y recherche des appartements, villas, riads, magasins et bureaux à acheter ou louer, avec filtres par ville, prix en dirhams ou en euros, favoris, fiches avec photos et formulaires de contact et d'estimation. Style Art déco vert profond et or.">
+<meta name="claude:search" content="Prototype de portail d'annonces immobilières TargetMed Immo, consacré au Maroc, avec la Résidence Selma à Dar Bouazza, pour les résidents, les Marocains résidant à l'étranger et les acheteurs étrangers. On y recherche des appartements, villas, riads, magasins et bureaux à acheter ou louer, avec filtres par ville, prix en dirhams ou en euros, favoris, fiches avec photos et formulaires de contact et d'estimation. Style Art déco vert profond et or.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -50,7 +50,7 @@ nav a{color:#e8e0c8;text-decoration:none;padding:10px 0}nav a:hover{color:var(--
    <svg width="46" height="46" viewBox="0 0 46 46" aria-hidden="true"><circle cx="23" cy="23" r="21.5" fill="#f4efe2" stroke="#c9a45c" stroke-width="2"/><circle cx="23" cy="23" r="17" fill="none" stroke="#c9a45c" stroke-width=".8"/><g fill="none" stroke="#0d3b2c" stroke-width="1.3"><path d="M13 33V19l5-3v17M18 33V13l6-3v23M24 33V16l5 2v15M29 33V22l4 2v9"/><path d="M11 33h24M20 15v16M26 19v12"/></g></svg>
    <span><b>TargetMed <span>Immo</span></b><small>Promotion immobilière</small></span>
   </a>
-  <nav><a href="#annonces">Acheter</a><a href="#annonces" data-tr="Location">Louer</a><a href="#vendre">Vendre</a><a href="#profils">MRE et étrangers</a><a href="#programme">Programme neuf</a><a href="#contact">Contact</a></nav>
+  <nav><a href="#annonces">Acheter</a><a href="#annonces" data-tr="Location">Louer</a><a href="#vendre">Vendre</a><a href="#profils">MRE et étrangers</a><a href="#programme">Résidence Selma</a><a href="#contact">Contact</a></nav>
   <button class="btn" id="openDepot">Déposer une annonce</button>
  </div>
 </header>
@@ -99,8 +99,8 @@ nav a{color:#e8e0c8;text-decoration:none;padding:10px 0}nav a:hover{color:var(--
     <button class="btn" type="submit">Rechercher</button>
    </form>
   </div>
-  <div class="hero-art"><div class="show" id="show"><img src="img/rooftop.jpg" alt="Rooftop paysager à Dar Bouazza" class="on"><img src="img/salon.jpg" alt="Salon d'un appartement à Dar Bouazza"><img src="img/facade.jpg" alt="Façade de la résidence"><img src="img/chambre.jpg" alt="Chambre parentale"><img src="img/terrasse.jpg" alt="Terrasse aménagée"></div>
-  <div class="badge"><b>Nouveau</b>Dar Bouazza · dès 96 m²<a href="#programme">Découvrir</a></div><div class="dots" id="dots"></div></div>
+  <div class="hero-art"><div class="show" id="show"><img src="img/rooftop.jpg" alt="Rooftop paysager de la Résidence Selma" class="on"><img src="img/salon.jpg" alt="Salon d'un appartement à Dar Bouazza"><img src="img/facade.jpg" alt="Façade de la résidence"><img src="img/chambre.jpg" alt="Chambre parentale"><img src="img/terrasse.jpg" alt="Terrasse aménagée"></div>
+  <div class="badge"><b>Résidence Selma</b>Dar Bouazza · dès 96 m²<a href="#programme">Découvrir</a></div><div class="dots" id="dots"></div></div>
  </div>
 </section>
 
@@ -146,6 +146,8 @@ nav a{color:#e8e0c8;text-decoration:none;padding:10px 0}nav a:hover{color:var(--
 .card{background:var(--card);border:1px solid var(--line);display:flex;flex-direction:column;transition:transform .2s,box-shadow .2s}
 .card:hover{transform:translateY(-3px);box-shadow:0 14px 30px rgba(13,59,44,.15)}
 .ph{position:relative;aspect-ratio:4/3;overflow:hidden;background:var(--green)}
+.card .ph>img,.card .ph>svg{transition:transform .6s}.card:hover .ph>img,.card:hover .ph>svg{transform:scale(1.07)}
+.ill{position:absolute;right:8px;bottom:8px;background:rgba(7,28,21,.75);color:#efe7d1;font-size:12px;padding:3px 8px}
 .ph svg,.ph img{width:100%;height:100%;display:block;object-fit:cover}
 .tag{position:absolute;left:10px;top:10px;background:var(--green);color:#f3ecd9;font-size:12px;padding:4px 10px;border:1px solid var(--gold)}
 .tag.neuf{background:var(--gold);color:#0d2a20}
@@ -165,7 +167,7 @@ nav a{color:#e8e0c8;text-decoration:none;padding:10px 0}nav a:hover{color:var(--
 <section id="annonces">
  <div class="wrap">
   <div class="head">
-   <div><h2>Biens à vendre et à louer au Maroc</h2><div class="note">Biens situés au Maroc uniquement. Annonces d'exemple pour le prototype, sauf le programme de Dar Bouazza. Équivalent en euros indicatif : 1 € ≈ 11 MAD (décembre 2026).</div></div>
+   <div><h2>Biens à vendre et à louer au Maroc</h2><div class="note">Biens situés au Maroc uniquement. Annonces d'exemple pour le prototype, sauf la Résidence Selma (vraies photos du programme). Les autres photos sont des illustrations libres de droits, à remplacer par celles des biens. Équivalent en euros indicatif : 1 € ≈ 11 MAD (décembre 2026).</div></div>
   </div>
   <div class="layout">
    <aside class="filters" id="filters" aria-label="Filtres">
@@ -191,6 +193,24 @@ nav a{color:#e8e0c8;text-decoration:none;padding:10px 0}nav a:hover{color:var(--
     <div class="grid" id="grid"></div>
    </div>
   </div>
+ </div>
+</section>
+
+<style>
+#villes{padding:8px 0 64px}
+#villes h2{font-size:clamp(28px,3.6vw,38px);margin-bottom:18px}
+.vg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.vc{position:relative;min-height:170px;border:0;padding:18px;text-align:left;color:#f6efdc;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden;cursor:pointer;background:var(--green)}
+.vc::before{content:"";position:absolute;inset:0;background:linear-gradient(160deg,transparent 30%,rgba(7,28,21,.85)),var(--bgimg) center/cover;transition:transform .6s}
+.vc:hover::before{transform:scale(1.08)}
+.vc b,.vc span{position:relative}.vc b{font:600 24px "Playfair Display",serif}.vc span{color:var(--gold);font-size:14px}
+.vc.big{grid-column:span 2;grid-row:span 2;min-height:354px}.vc.big b{font-size:34px}
+@media(max-width:760px){.vg{grid-template-columns:repeat(2,minmax(0,1fr))}.vc.big{min-height:220px}}
+</style>
+<section id="villes" class="rv">
+ <div class="wrap">
+  <h2>Explorer par ville</h2>
+  <div class="vg" id="vg"></div>
  </div>
 </section>
 
@@ -244,7 +264,7 @@ nav a{color:#e8e0c8;text-decoration:none;padding:10px 0}nav a:hover{color:var(--
 </section>
 
 <style>
-#programme{background:var(--green);color:#f1ead6;padding:64px 0;position:relative;overflow:hidden}
+#programme{background:linear-gradient(90deg,rgba(13,59,44,.97) 45%,rgba(13,59,44,.75)),url(img/aerien.jpg) right center/cover;background-color:var(--green);color:#f1ead6;padding:64px 0;position:relative;overflow:hidden}
 #programme::before{content:"";position:absolute;inset:18px;border:1px solid rgba(201,164,92,.5);pointer-events:none}
 #programme .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:40px;align-items:center;position:relative}
 #programme h2{font-size:clamp(30px,4vw,44px);color:var(--gold)}
@@ -263,14 +283,14 @@ nav a{color:#e8e0c8;text-decoration:none;padding:10px 0}nav a:hover{color:var(--
 <section id="programme">
  <div class="wrap">
   <div>
-   <h2>Appartements et magasins à vendre à Dar Bouazza</h2>
+   <h2>Résidence Selma, Dar Bouazza</h2><p style="font:500 20px 'Playfair Display',serif;color:#f6efdc;margin:6px 0 0">Appartements et magasins à vendre</p>
    <p>Une résidence neuve avec magasins en façade, rooftop paysager, espaces à vivre modulables, cuisine moderne équipée et salles de bain design.</p><p><b style="color:var(--gold)">Visite et informations : 06 61 32 32 67</b></p>
    <div class="lots">
     <div class="lot"><i><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#0d2a20" stroke-width="1.6"><path d="M4 21V5l8-3 8 3v16M9 21v-5h6v5M8 8h2M14 8h2M8 12h2M14 12h2"/></svg></i><div><b>Appartements</b><span>104 m² et 96 m²</span></div></div>
     <div class="lot"><i><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#0d2a20" stroke-width="1.6"><path d="M3 9l2-5h14l2 5M4 9v12h16V9M3 9h18M9 21v-6h6v6"/></svg></i><div><b>Magasins</b><span>47 m² et 50 m², avec cave et mezzanine</span></div></div>
    </div>
    <button class="btn cta" data-open="ma1">Voir les lots et les photos</button>
-   <button class="btn ghost" data-contact="Programme Dar Bouazza" style="color:#f1ead6">Être rappelé</button>
+   <button class="btn ghost" data-contact="Résidence Selma, Dar Bouazza" style="color:#f1ead6">Être rappelé</button>
   </div>
   <div class="feat" id="feat"></div>
  </div>
@@ -337,7 +357,7 @@ footer{background:#071c15;color:#b8c2ba;padding:36px 0;font-size:14px}
 footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 footer b{color:var(--gold);font:600 18px "Playfair Display",serif}
 </style>
-<footer><div class="wrap"><div><b>TargetMed Immo</b><br>Promotion immobilière au Maroc · Résidents, MRE et étrangers</div><div>Acheter · Louer · Vendre · Programmes neufs · Accompagnement MRE et étrangers</div><div>© 2026 TargetMed Immo</div></div></footer>
+<footer><div class="wrap"><div><b>TargetMed Immo</b><br>Promotion immobilière au Maroc · Résidents, MRE et étrangers</div><div>Acheter · Louer · Vendre · Programmes neufs · Accompagnement MRE et étrangers</div><div>© 2026 TargetMed Immo<br><small>Photos d'illustration : Unsplash (licence libre). Résidence Selma : visuels du promoteur.</small></div></div></footer>
 
 <style>
 dialog{border:0;padding:0;max-width:min(920px,94vw);width:100%;background:var(--card);color:var(--ink);border-top:4px solid var(--gold)}
@@ -381,21 +401,21 @@ dialog::backdrop{background:rgba(4,20,14,.7)}
 <script>
 {
 const L=[
-{id:'ma1',c:'Dar Bouazza',q:'Résidence TargetMed',t:'Appartement',tr:'Achat',p:0,s:104,r:4,b:2,neuf:1,ti:'Appartement neuf 104 m², cuisine équipée',im:['render','salon','sejour','chambre','terrasse','sdb'],d:'Grand espace à vivre modulable, cuisine moderne équipée, salle de bain design. Résidence neuve avec magasins en façade.',h:1},
-{id:'ma2',c:'Dar Bouazza',q:'Résidence TargetMed',t:'Appartement',tr:'Achat',p:0,s:96,r:3,b:2,neuf:1,ti:'Appartement neuf 96 m²',im:['rooftop','sejour','salon','chambre','sdb','aerien'],d:'Séjour modulable, rooftop paysager, cuisine moderne équipée et salle de bain design, dans une résidence neuve.',h:1},
-{id:'ma3',c:'Dar Bouazza',q:'Résidence TargetMed',t:'Magasin',tr:'Achat',p:0,s:47,r:1,b:0,neuf:1,ti:'Magasin 47 m² sur façade, cave et mezzanine',im:['facade','aerien'],d:'Local commercial en rez-de-chaussée, vitrine sur rue, avec cave et mezzanine.',h:1},
-{id:'ma4',c:'Dar Bouazza',q:'Résidence TargetMed',t:'Magasin',tr:'Achat',p:0,s:50,r:1,b:0,neuf:1,ti:'Magasin 50 m² sur façade, cave et mezzanine',im:['aerien','facade'],d:'Local commercial en rez-de-chaussée, grande vitrine, avec cave et mezzanine.',h:1},
-{id:'ma5',c:'Casablanca',q:'Anfa',t:'Villa',tr:'Achat',p:9800000,s:420,r:7,b:4,ti:'Villa avec jardin et piscine',d:'Villa contemporaine sur terrain arboré, piscine, garage double.',h:2},
-{id:'ma6',c:'Casablanca',q:'Maârif',t:'Appartement',tr:'Location',p:12500,s:110,r:4,b:2,ti:'Appartement meublé proche tramway',d:'Lumineux, entièrement meublé, parking en sous-sol.',h:3},
-{id:'ma7',c:'Marrakech',q:'Médina',t:'Riad',tr:'Achat',p:4200000,s:280,r:6,b:5,ti:'Riad rénové avec patio et terrasse',d:'Patio planté, fontaine, terrasse panoramique sur l\'Atlas.',h:4},
-{id:'ma8',c:'Rabat',q:'Hay Riad',t:'Appartement',tr:'Achat',p:1650000,s:135,r:4,b:2,ti:'Appartement familial avec balcon',d:'Résidence sécurisée, proche écoles et commerces.',h:3},
-{id:'ma9',c:'Tanger',q:'Malabata',t:'Bureau',tr:'Location',p:18000,s:160,r:5,b:1,ti:'Plateau de bureaux vue mer',d:'Open space, 4 bureaux fermés, salle de réunion.',h:5},
-{id:'ma10',c:'Bouskoura',q:'Ville Verte',t:'Villa',tr:'Location',p:28000,s:300,r:6,b:3,ti:'Villa en résidence fermée',d:'Golf à proximité, jardin, piscine commune.',h:2},
-{id:'ma11',c:'Agadir',q:'Founty',t:'Appartement',tr:'Achat',p:1450000,s:95,r:3,b:2,ti:'Appartement vue mer avec piscine',d:'Résidence fermée face à l\'océan, piscine et gardiennage.',h:4},
-{id:'ma12',c:'Marrakech',q:'Route de l\'Ourika',t:'Villa',tr:'Achat',p:6900000,s:380,r:6,b:5,ti:'Villa contemporaine avec vue Atlas',d:'Terrain de 2 000 m², piscine chauffée, oliviers.',h:2},
-{id:'ma13',c:'Tanger',q:'Achakar',t:'Appartement',tr:'Location',p:9500,s:85,r:3,b:2,ti:'Appartement meublé près des plages',d:'Terrasse, résidence avec piscine, idéal location saisonnière.',h:3},
-{id:'ma14',c:'Casablanca',q:'Gauthier',t:'Bureau',tr:'Achat',p:3100000,s:140,r:5,b:1,ti:'Plateau de bureaux en centre-ville',d:'Immeuble de standing, ascenseur, deux places de parking.',h:5},
-{id:'ma15',c:'Fès',q:'Médina',t:'Riad',tr:'Achat',p:2300000,s:240,r:6,b:4,ti:'Riad traditionnel à restaurer en partie',d:'Zellige et bois sculpté d\'origine, terrasse sur la médina.',h:4},
+{id:'ma1',c:'Dar Bouazza',q:'Résidence Selma',t:'Appartement',tr:'Achat',p:0,s:104,r:4,b:2,neuf:1,ti:'Résidence Selma : appartement 104 m²',im:['render','salon','sejour','chambre','terrasse','sdb'],d:'Grand espace à vivre modulable, cuisine moderne équipée, salle de bain design. Résidence neuve avec magasins en façade.',h:1},
+{id:'ma2',c:'Dar Bouazza',q:'Résidence Selma',t:'Appartement',tr:'Achat',p:0,s:96,r:3,b:2,neuf:1,ti:'Résidence Selma : appartement 96 m²',im:['rooftop','sejour','salon','chambre','sdb','aerien'],d:'Séjour modulable, rooftop paysager, cuisine moderne équipée et salle de bain design, dans une résidence neuve.',h:1},
+{id:'ma3',c:'Dar Bouazza',q:'Résidence Selma',t:'Magasin',tr:'Achat',p:0,s:47,r:1,b:0,neuf:1,ti:'Résidence Selma : magasin 47 m², cave et mezzanine',im:['facade','aerien'],d:'Local commercial en rez-de-chaussée, vitrine sur rue, avec cave et mezzanine.',h:1},
+{id:'ma4',c:'Dar Bouazza',q:'Résidence Selma',t:'Magasin',tr:'Achat',p:0,s:50,r:1,b:0,neuf:1,ti:'Résidence Selma : magasin 50 m², cave et mezzanine',im:['aerien','facade'],d:'Local commercial en rez-de-chaussée, grande vitrine, avec cave et mezzanine.',h:1},
+{id:'ma5',un:['photo-1740602549437-b6a1e8139839', 'photo-1560448204-e02f11c3d0e2'],c:'Casablanca',q:'Anfa',t:'Villa',tr:'Achat',p:9800000,s:420,r:7,b:4,ti:'Villa avec jardin et piscine',d:'Villa contemporaine sur terrain arboré, piscine, garage double.',h:2},
+{id:'ma6',un:['photo-1522708323590-d24dbb6b0267', 'photo-1583847268964-b28dc8f51f92'],c:'Casablanca',q:'Maârif',t:'Appartement',tr:'Location',p:12500,s:110,r:4,b:2,ti:'Appartement meublé proche tramway',d:'Lumineux, entièrement meublé, parking en sous-sol.',h:3},
+{id:'ma7',un:['photo-1783869251087-66c331cb474c', 'photo-1762380371792-9a94903663ca'],c:'Marrakech',q:'Médina',t:'Riad',tr:'Achat',p:4200000,s:280,r:6,b:5,ti:'Riad rénové avec patio et terrasse',d:'Patio planté, fontaine, terrasse panoramique sur l\'Atlas.',h:4},
+{id:'ma8',un:['photo-1545324418-cc1a3fa10c00', 'photo-1502672260266-1c1ef2d93688'],c:'Rabat',q:'Hay Riad',t:'Appartement',tr:'Achat',p:1650000,s:135,r:4,b:2,ti:'Appartement familial avec balcon',d:'Résidence sécurisée, proche écoles et commerces.',h:3},
+{id:'ma9',un:['photo-1497366811353-6870744d04b2', 'photo-1497366754035-f200968a6e72'],c:'Tanger',q:'Malabata',t:'Bureau',tr:'Location',p:18000,s:160,r:5,b:1,ti:'Plateau de bureaux vue mer',d:'Open space, 4 bureaux fermés, salle de réunion.',h:5},
+{id:'ma10',un:['photo-1775548537077-a3d68821e60c', 'photo-1564078516393-cf04bd966897'],c:'Bouskoura',q:'Ville Verte',t:'Villa',tr:'Location',p:28000,s:300,r:6,b:3,ti:'Villa en résidence fermée',d:'Golf à proximité, jardin, piscine commune.',h:2},
+{id:'ma11',un:['photo-1624204386084-dd8c05e32226', 'photo-1560448204-e02f11c3d0e2'],c:'Agadir',q:'Founty',t:'Appartement',tr:'Achat',p:1450000,s:95,r:3,b:2,ti:'Appartement vue mer avec piscine',d:'Résidence fermée face à l\'océan, piscine et gardiennage.',h:4},
+{id:'ma12',un:['photo-1760261799672-2469a6c4c6f3', 'photo-1774552803490-1c95b9020453'],c:'Marrakech',q:'Route de l\'Ourika',t:'Villa',tr:'Achat',p:6900000,s:380,r:6,b:5,ti:'Villa contemporaine avec vue Atlas',d:'Terrain de 2 000 m², piscine chauffée, oliviers.',h:2},
+{id:'ma13',un:['photo-1502672260266-1c1ef2d93688', 'photo-1522708323590-d24dbb6b0267'],c:'Tanger',q:'Achakar',t:'Appartement',tr:'Location',p:9500,s:85,r:3,b:2,ti:'Appartement meublé près des plages',d:'Terrasse, résidence avec piscine, idéal location saisonnière.',h:3},
+{id:'ma14',un:['photo-1497366754035-f200968a6e72', 'photo-1758448500688-3ababa93fd67'],c:'Casablanca',q:'Gauthier',t:'Bureau',tr:'Achat',p:3100000,s:140,r:5,b:1,ti:'Plateau de bureaux en centre-ville',d:'Immeuble de standing, ascenseur, deux places de parking.',h:5},
+{id:'ma15',un:['photo-1762380371792-9a94903663ca', 'photo-1761828122922-5a839ada5b76'],c:'Fès',q:'Médina',t:'Riad',tr:'Achat',p:2300000,s:240,r:6,b:4,ti:'Riad traditionnel à restaurer en partie',d:'Zellige et bois sculpté d\'origine, terrasse sur la médina.',h:4},
 {id:'ma16',c:'Bouskoura',q:'Golf City',t:'Terrain',tr:'Achat',p:2600000,s:520,r:0,b:0,ti:'Terrain titré pour villa',d:'Lot viabilisé en résidence fermée, titre foncier.',h:7},
 ];
 L.forEach((x,i)=>x.o=i);
@@ -409,8 +429,10 @@ const price=x=>x.p?fmt(x.p)+(x.tr==='Location'?' / mois':''):'Prix sur demande';
 
 /* procedural building illustrations */
 const pal=[['#e9d8ae','#d7d2c6','#2f5d6e'],['#f0d9b5','#efe8dc','#3e6f62'],['#dfe6e1','#c9bca4','#304a55'],['#f3dcc0','#d9c4a3','#2a4a3d'],['#e6d3b0','#e8c9a5','#365f4f'],['#d9e2e4','#cfc9bd','#22394a'],['#e8dcc4','#ddd3c0','#2c4f5c'],['#e3dbc9','#c7a98a','#3c5a48']];
+const US=(id,w=900)=>`https://images.unsplash.com/${id}?auto=format&fit=crop&w=${w}&q=70`;
 function art(x,big){
  if(x.im)return `<img src="img/${x.im[0]}.jpg" alt="${esc(x.ti)}" loading="lazy">`;
+ if(x.un&&!big)return `<img src="${US(x.un[0])}" alt="${esc(x.ti)}" loading="lazy" data-fb="${x.id}"><span class="ill">Photo d'illustration</span>`;
  const [sky,wall,gl]=pal[(x.h+x.o)%pal.length],W=400,H=300;let g='';
  g+=`<rect width="${W}" height="${H}" fill="${sky}"/><circle cx="${320-x.o*7%80}" cy="60" r="28" fill="#f6e3a6" opacity=".8"/>`;
  if(x.t==='Terrain'){g+=`<rect x="0" y="150" width="${W}" height="150" fill="#b9a273"/><path d="M60 270L120 170h200l40 100z" fill="#cdb98a" stroke="#c9a45c" stroke-width="3" stroke-dasharray="8 6"/><circle cx="80" cy="150" r="22" fill="#5f7f4f"/><circle cx="340" cy="150" r="18" fill="#5f7f4f"/>`}
@@ -434,6 +456,7 @@ function art(x,big){
  return `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid slice" role="img" aria-label="${esc(x.t+' à '+x.c)}">${g}</svg>`;
 }
 
+addEventListener('error',e=>{const t=e.target;if(t.tagName==='IMG'&&t.dataset&&t.dataset.fb){const x=L.find(y=>y.id===t.dataset.fb);if(x){t.outerHTML=art(x,1)}}},true);
 const heart=on=>`<svg viewBox="0 0 24 24" fill="${on?'#c9a45c':'rgba(13,42,32,.45)'}" stroke="#f6efdc" stroke-width="1.6"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>`;
 const specs=x=>`<span>${x.s} m²</span>${x.r>1?`<span>${x.r} pièces</span>`:''}${x.t==='Terrain'?'<span>Titre foncier</span>':''}${x.b?`<span>${x.b} sdb</span>`:''}`;
 
@@ -468,10 +491,10 @@ $('heroSearch').onsubmit=e=>{e.preventDefault();$('fTr').value=$('hTr').value;$(
 document.querySelectorAll('nav a[data-tr]').forEach(a=>a.onclick=()=>{$('fTr').value=a.dataset.tr;render()});
 
 function openD(id){const x=L.find(y=>y.id===id);if(!x)return;
- const gal=x.im?`<div class="ph gal">${x.im.map(i=>`<img src="img/${i}.jpg" alt="${esc(x.ti)}">`).join('')}</div>`:`<div class="ph">${art(x)}</div>`;
+ const gal=x.un?`<div class="ph gal">${x.un.map(i=>`<img src="${US(i,1200)}" alt="${esc(x.ti)}" data-fb="${x.id}">`).join('')}</div>`:x.im?`<div class="ph gal">${x.im.map(i=>`<img src="img/${i}.jpg" alt="${esc(x.ti)}">`).join('')}</div>`:`<div class="ph">${art(x)}</div>`;
  $('dlgBody').innerHTML=`<div class="dg">${gal}<div class="in"><div class="price">${esc(price(x))}</div><h3>${esc(x.ti)}</h3><div class="loc">${esc(x.q)}, ${esc(x.c)}</div><p>${esc(x.d)}</p>
  <div class="dl"><div><small>Type</small>${esc(x.t)}</div><div><small>Surface</small>${x.s} m²</div><div><small>Pièces</small>${x.r}</div><div><small>Transaction</small>${esc(x.tr)}</div></div>
- ${x.im?'<div class="note">Faites défiler les photos horizontalement. Visite et informations : 06 61 32 32 67</div>':''}<button class="btn" data-contact="${esc(x.ti+' – '+x.c)}">Demander une visite</button></div></div>`;
+ ${x.un?'<div class="note">Photos d\'illustration, non contractuelles.</div>':''}${x.im?'<div class="note">Faites défiler les photos horizontalement. Visite et informations : 06 61 32 32 67</div>':''}<button class="btn" data-contact="${esc(x.ti+' – '+x.c)}">Demander une visite</button></div></div>`;
  $('dlg').showModal()}
 document.addEventListener('click',e=>{
  const o=e.target.closest('[data-open]');if(o){openD(o.dataset.open);return}
@@ -497,6 +520,10 @@ $('dots').innerHTML=sl.map((_,i)=>`<button aria-label="Photo ${i+1}" data-s="${i
 const go=i=>{sl[si].classList.remove('on');si=(i+sl.length)%sl.length;const im=sl[si];im.classList.remove('on');void im.offsetWidth;im.classList.add('on');document.querySelectorAll('#dots button').forEach((b,k)=>b.setAttribute('aria-current',k===si))};
 go(0);let tm=setInterval(()=>go(si+1),5000);
 $('dots').onclick=e=>{const b=e.target.closest('[data-s]');if(b){clearInterval(tm);go(+b.dataset.s);tm=setInterval(()=>go(si+1),5000)}};
+const VI={'Casablanca':'photo-1545324418-cc1a3fa10c00','Marrakech':'photo-1760261799672-2469a6c4c6f3','Dar Bouazza':'','Tanger':'photo-1624204386084-dd8c05e32226','Rabat':'photo-1502672260266-1c1ef2d93688','Agadir':'photo-1775548537077-a3d68821e60c','Fès':'photo-1762380371792-9a94903663ca','Bouskoura':'photo-1740602549437-b6a1e8139839'};
+const order=['Dar Bouazza','Casablanca','Marrakech','Tanger','Rabat','Agadir','Fès','Bouskoura'].filter(c=>cities.includes(c));
+$('vg').innerHTML=order.map((c,i)=>{const n=L.filter(x=>x.c===c).length,bg=c==='Dar Bouazza'?'url(img/aerien.jpg)':`url(${US(VI[c],800)})`;return `<button class="vc${i===0?' big':''}" data-city="${esc(c)}" style="--bgimg:${bg}"><b>${esc(c)}</b><span>${n} bien${n>1?'s':''}${c==='Dar Bouazza'?' · Résidence Selma':''}</span></button>`}).join('');
+$('vg').onclick=e=>{const b=e.target.closest('[data-city]');if(b){$('fCity').value=b.dataset.city;render();$('annonces').scrollIntoView({behavior:'smooth'})}};
 const mq=cities.map(c=>`<span>${esc(c)}</span><span>◆</span>`).join('');$('mq').innerHTML=mq+mq;
 const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target)}}),{threshold:.12});
 document.querySelectorAll('.rv').forEach(el=>io.observe(el));
