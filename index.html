@@ -35,14 +35,14 @@ a.btn{display:inline-flex;align-items:center;justify-content:center;text-decorat
 <body>
 
 <style>
-header{background:var(--green);color:#f3ecd9;position:sticky;top:0;z-index:20;border-bottom:1px solid #2b5c49}
+header{background:rgba(9,40,30,.92);backdrop-filter:blur(10px);color:#f3ecd9;position:sticky;top:0;z-index:20;border-bottom:1px solid #2b5c49}
 header .wrap{display:flex;align-items:center;gap:20px;min-height:72px;flex-wrap:wrap}
 .logo{display:flex;align-items:center;gap:12px;color:inherit;text-decoration:none}
 .logo b{font:600 22px "Playfair Display",serif}.logo b span{color:var(--gold)}
 .logo small{display:block;font-size:11px;color:#c9bfa5;letter-spacing:.04em}
 nav{display:flex;gap:22px;margin-left:auto;flex-wrap:wrap}
 nav a{color:#e8e0c8;text-decoration:none;padding:10px 0}nav a:hover{color:var(--gold)}
-@media(max-width:760px){nav{display:none}header .btn{margin-left:auto;padding:8px 12px;font-size:14px;min-height:40px}header .wrap{flex-wrap:nowrap;min-height:64px}.logo small{display:none}}
+@media(max-width:760px){nav{display:none}header .btn{margin-left:auto;padding:8px 12px;font-size:14px;min-height:40px}header .wrap{flex-wrap:nowrap;min-height:64px}.logo small{display:none}.lg{display:none}.logo b{font-size:19px;white-space:nowrap}}
 </style>
 <header>
  <div class="wrap">
@@ -51,56 +51,54 @@ nav a{color:#e8e0c8;text-decoration:none;padding:10px 0}nav a:hover{color:var(--
    <span><b>TargetMed <span>Immo</span></b><small>Promotion immobilière</small></span>
   </a>
   <nav><a href="#annonces">Acheter</a><a href="#annonces" data-tr="Location">Louer</a><a href="#vendre">Vendre</a><a href="#profils">MRE et étrangers</a><a href="#programme">Résidence Selma</a><a href="#contact">Contact</a></nav>
-  <button class="btn" id="openDepot">Déposer une annonce</button>
+  <button class="btn" id="openDepot">Déposer<span class="lg"> une annonce</span></button>
  </div>
 </header>
 
 <style>
-.hero{background:var(--green);color:#f3ecd9;position:relative;overflow:hidden}
-.hero::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(135deg,transparent 0 46px,rgba(201,164,92,.07) 46px 47px)}
-.hero .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:center;padding-top:56px;padding-bottom:64px}
-.hero h1{font-size:clamp(34px,5vw,54px);color:#f6efdc}
-.hero h1 em{color:var(--gold);font-style:normal}
-.hero p{color:#cfd8cf;max-width:46ch;font-size:17px}
-.hero-art{border:1px solid var(--gold);padding:10px;position:relative}
-.hero-art::after{content:"";position:absolute;inset:-14px;border:1px solid rgba(201,164,92,.4);pointer-events:none}
-.show{position:relative;aspect-ratio:1/1;overflow:hidden}
-.show img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.2s}
-.show img.on{opacity:1;animation:kb 7s ease-out forwards}
-.badge{position:absolute;left:-10px;bottom:26px;background:#f6f1e4;color:#14231d;padding:12px 16px;border-left:4px solid var(--gold);box-shadow:0 12px 30px rgba(0,0,0,.3);display:grid;font-size:14px;animation:up .8s .6s both}
-.badge b{font:600 18px "Playfair Display",serif;color:#0d3b2c}.badge a{color:#9c7a35;font-weight:600}
-.dots{position:absolute;right:20px;bottom:20px;display:flex;gap:6px}.dots button{width:12px;height:12px;border-radius:50%;border:1px solid #fff;background:transparent;padding:0}.dots button[aria-current=true]{background:var(--gold);border-color:var(--gold)}
-.hero h1,.hero p,.seg,.hcta,.search{animation:up .8s both}.hero p{animation-delay:.1s}.seg{animation-delay:.2s}.hcta{animation-delay:.3s}.search{animation-delay:.4s}
-.hcta{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}.hcta .ghost{color:#f3ecd9}
-.search{margin-top:28px;background:#f6f1e4;color:#14231d;padding:14px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;border-top:3px solid var(--gold)}
-.search label{display:grid;font-size:13px;color:#5b6a63;gap:2px}
-.search select,.search input{min-height:44px;border:1px solid #d9d0bb;background:#fff;color:#14231d;padding:6px 10px;border-radius:2px}
-.search .btn{align-self:end;background:var(--green);color:#f3ecd9;border-color:var(--green)}
-.seg{display:flex;gap:6px;margin-top:24px;flex-wrap:wrap}
-.seg button{min-height:44px;padding:8px 18px;background:transparent;color:#e8e0c8;border:1px solid #4d7a67;border-radius:2px}
+.hero{position:relative;color:#f6efdc;min-height:min(92vh,860px);display:flex;align-items:flex-end;overflow:hidden;background:#071c15}
+.show{position:absolute;inset:0}
+.show img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.4s}
+.show img.on{opacity:1;animation:kb 9s ease-out forwards}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(7,24,19,.92) 0%,rgba(7,24,19,.7) 45%,rgba(7,24,19,.25) 100%),linear-gradient(0deg,rgba(7,24,19,.85),transparent 45%)}
+.hero .wrap{position:relative;z-index:2;width:100%;padding-top:110px;padding-bottom:48px}
+.hero h1{font-weight:500;font-size:clamp(44px,7vw,96px);line-height:.98;letter-spacing:-.01em;max-width:13ch;color:#fff}
+.hero h1 em{color:var(--gold);font-style:italic}
+.hero p{color:#d9e0da;max-width:56ch;font-size:18px;margin:22px 0 0}
+.seg{display:flex;gap:6px;margin-top:26px;flex-wrap:wrap}
+.seg button{min-height:44px;padding:8px 18px;background:rgba(255,255,255,.06);color:#efe7d1;border:1px solid rgba(239,231,209,.35);border-radius:40px;backdrop-filter:blur(6px)}
 .seg button[aria-pressed=true]{background:var(--gold);color:#0d2a20;border-color:var(--gold);font-weight:600}
-@media(max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.hero-art{order:-1}.search{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.hcta{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}.hcta .ghost{color:#f6efdc;border-color:rgba(246,239,220,.6)}
+.search{margin-top:34px;background:rgba(246,241,228,.96);color:#14231d;padding:14px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) auto;gap:10px;border-top:3px solid var(--gold);max-width:900px;box-shadow:0 24px 50px rgba(0,0,0,.35)}
+.search label{display:grid;font-size:13px;color:#5b6a63;gap:2px}
+.search select{min-height:46px;border:1px solid #d9d0bb;background:#fff;color:#14231d;padding:6px 10px;border-radius:2px}
+.search .btn{align-self:end;background:var(--green);color:#f3ecd9;border-color:var(--green);min-height:46px;padding:10px 28px}
+.badge{position:absolute;right:max(20px,calc((100vw - 1240px)/2 + 20px));bottom:120px;z-index:3;background:rgba(246,241,228,.96);color:#14231d;padding:14px 18px;border-left:4px solid var(--gold);box-shadow:0 12px 30px rgba(0,0,0,.35);display:grid;font-size:14px;animation:up .8s .8s both;max-width:260px}
+.badge b{font:600 20px "Playfair Display",serif;color:#0d3b2c}.badge a{color:#9c7a35;font-weight:600}
+.dots{position:absolute;right:max(20px,calc((100vw - 1240px)/2 + 20px));top:96px;z-index:3;display:flex;gap:8px}.dots button{width:12px;height:12px;border-radius:50%;border:1px solid #fff;background:transparent;padding:0}.dots button[aria-current=true]{background:var(--gold);border-color:var(--gold)}
+.hero h1,.hero p,.seg,.hcta,.search{animation:up .9s both}.hero p{animation-delay:.15s}.seg{animation-delay:.25s}.hcta{animation-delay:.35s}.search{animation-delay:.45s}
+@media(max-width:1100px){.badge{display:none}}
+@media(max-width:760px){.dots{display:none}.hero{min-height:auto}.hero .wrap{padding-top:70px}.search{grid-template-columns:repeat(2,minmax(0,1fr))}.search .btn{grid-column:1/-1}.hero::after{background:linear-gradient(0deg,rgba(7,24,19,.95) 35%,rgba(7,24,19,.55))}}
 </style>
 <section class="hero" id="top">
+ <div class="show" id="show"><img src="img/aerien.jpg" alt="Résidence Selma vue du ciel, Dar Bouazza" class="on"><img src="img/rooftop.jpg" alt="Rooftop paysager de la Résidence Selma"><img src="img/facade.jpg" alt="Façade de la Résidence Selma"><img src="img/salon.jpg" alt="Salon d'un appartement de la Résidence Selma"></div>
+ <div class="dots" id="dots"></div>
+ <div class="badge"><b>Résidence Selma</b>Dar Bouazza · appartements dès 96 m²<a href="#programme">Découvrir le programme</a></div>
  <div class="wrap">
-  <div>
-   <h1>Votre bien au Maroc, <em>où que vous viviez</em></h1>
-   <p id="heroMsg"></p>
-   <div class="seg" role="group" aria-label="Votre profil">
-    <button data-pro="res" aria-pressed="true">Je vis au Maroc</button>
-    <button data-pro="mre" aria-pressed="false">Je suis MRE</button>
-    <button data-pro="etr" aria-pressed="false">Acheteur étranger</button>
-   </div>
-   <div class="hcta"><a class="btn cta" href="#annonces">Trouver mon bien</a><button class="btn ghost" data-contact="Visite vidéo" id="vidBtn">Visite en vidéo</button></div>
-   <form class="search" id="heroSearch">
-    <label>Transaction<select id="hTr"><option>Achat</option><option>Location</option><option value="">Les deux</option></select></label>
-    <label>Type de bien<select id="hType"><option value="">Tous</option><option>Appartement</option><option>Villa</option><option>Maison</option><option>Magasin</option><option>Bureau</option><option>Riad</option></select></label>
-    <label>Ville<select id="hCity"><option value="">Toutes les villes</option></select></label>
-    <button class="btn" type="submit">Rechercher</button>
-   </form>
+  <h1>Votre bien au Maroc, <em>où que vous viviez</em></h1>
+  <p id="heroMsg"></p>
+  <div class="seg" role="group" aria-label="Votre profil">
+   <button data-pro="res" aria-pressed="true">Je vis au Maroc</button>
+   <button data-pro="mre" aria-pressed="false">Je suis MRE</button>
+   <button data-pro="etr" aria-pressed="false">Investisseur étranger</button>
   </div>
-  <div class="hero-art"><div class="show" id="show"><img src="img/rooftop.jpg" alt="Rooftop paysager de la Résidence Selma" class="on"><img src="img/salon.jpg" alt="Salon d'un appartement à Dar Bouazza"><img src="img/facade.jpg" alt="Façade de la résidence"><img src="img/chambre.jpg" alt="Chambre parentale"><img src="img/terrasse.jpg" alt="Terrasse aménagée"></div>
-  <div class="badge"><b>Résidence Selma</b>Dar Bouazza · dès 96 m²<a href="#programme">Découvrir</a></div><div class="dots" id="dots"></div></div>
+  <div class="hcta"><a class="btn cta" href="#annonces">Trouver mon bien</a><button class="btn ghost" data-contact="Visite vidéo">Visite en vidéo</button></div>
+  <form class="search" id="heroSearch">
+   <label>Transaction<select id="hTr"><option>Achat</option><option>Location</option><option value="">Les deux</option></select></label>
+   <label>Type de bien<select id="hType"><option value="">Tous</option><option>Appartement</option><option>Villa</option><option>Maison</option><option>Magasin</option><option>Bureau</option><option>Riad</option><option>Terrain</option></select></label>
+   <label>Ville<select id="hCity"><option value="">Toutes les villes</option></select></label>
+   <button class="btn" type="submit">Rechercher</button>
+  </form>
  </div>
 </section>
 
@@ -478,7 +476,7 @@ function render(){
 F.forEach(i=>{$(i).addEventListener('input',render);$(i).addEventListener('change',render)});
 $('reset').onclick=()=>{['fCity','fB','fTr','fType','fQ','fS'].forEach(i=>$(i).value='');$('fP').value='0';$('fNeuf').checked=$('fFav').checked=false;render()};
 $('toggleF').onclick=e=>{const o=$('filters').classList.toggle('open');e.currentTarget.setAttribute('aria-expanded',o)};
-const MSG={res:'Achetez, vendez ou louez partout au Maroc, avec un conseiller qui organise les visites et le lien avec la banque et le notaire.',mre:'Vous vivez à l\'étranger ? Visitez en vidéo, achetez ou vendez par procuration et faites gérer votre bien pendant votre absence.',etr:'Vous cherchez au Maroc ? Biens titrés, accompagnement en français et en anglais, et coordination avec le notaire pour le transfert des fonds.'};
+const MSG={res:'Particulier, investisseur ou famille : appartements, villas, riads et locaux commerciaux sélectionnés à Casablanca et dans les grandes villes du Maroc, avec un conseiller du premier appel à la signature.',mre:'Vous vivez à l\'étranger ? Visitez en vidéo, achetez ou vendez par procuration et faites gérer votre bien pendant votre absence.',etr:'Vous cherchez au Maroc ? Biens titrés, accompagnement en français et en anglais, et coordination avec le notaire pour le transfert des fonds.'};
 const setPro=p=>{$('heroMsg').textContent=MSG[p];document.querySelectorAll('.seg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.pro===p));document.querySelectorAll('.pc').forEach(c=>c.classList.toggle('on',c.dataset.p===p));if(p!=='res'){CUR='EUR';syncCur()}else{CUR='MAD';syncCur()}};
 document.querySelectorAll('.seg button').forEach(b=>b.onclick=()=>setPro(b.dataset.pro));
 const syncCur=()=>{document.querySelectorAll('.cur button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.cur===CUR));$('fB').placeholder=CUR==='EUR'?'en dirhams (1 € ≈ 11 MAD)':'en dirhams';render()};
