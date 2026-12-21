@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TargetMed Immo</title>
+<meta name="claude:search" content="Prototype de portail d'annonces immobilières TargetMed Immo, consacré au Maroc, pour les résidents, les Marocains résidant à l'étranger et les acheteurs étrangers. On y recherche des appartements, villas, riads, magasins et bureaux à acheter ou louer, avec filtres par ville, prix en dirhams ou en euros, favoris, fiches avec photos et formulaires de contact et d'estimation. Style Art déco vert profond et or.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f7f4ec,#08211a);--card:light-dark(#fff,#0f2f25);--ink:light-dark(#14231d,#efe9da);--mute:light-dark(#5b6a63,#a9b5ad);--green:#0d3b2c;--green2:#14513d;--gold:#c9a45c;--gold2:light-dark(#9c7a35,#d9b874);--line:light-dark(#e3dccb,#1f4a3b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Jost,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Playfair Display",Georgia,serif;line-height:1.08;margin:0}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+button,input,select,textarea{font:inherit;font-size:16px}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.btn{min-height:44px;padding:10px 20px;border-radius:2px;border:1px solid var(--gold);background:var(--gold);color:#0d2a20;font-weight:600}
+.btn.ghost{background:transparent;color:inherit}
+a.btn{display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
+@keyframes up{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
+@keyframes kb{from{transform:scale(1)}to{transform:scale(1.12)}}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(201,164,92,.7)}70%{box-shadow:0 0 0 16px rgba(201,164,92,0)}100%{box-shadow:0 0 0 0 rgba(201,164,92,0)}}
+@keyframes shine{from{background-position:-200% 0}to{background-position:200% 0}}
+@keyframes slide{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.rv{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s ease}.rv.in{opacity:1;transform:none}
+.btn{transition:transform .2s,box-shadow .2s,background .2s}.btn:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(201,164,92,.35)}
+.cta{background:linear-gradient(110deg,#c9a45c 30%,#f3dc9f 50%,#c9a45c 70%);background-size:200% 100%;animation:shine 3.5s linear infinite,pulse 2.4s infinite;border:0;color:#0d2a20;font-weight:700;font-size:17px;padding:14px 26px}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:var(--green);color:#f3ecd9;position:sticky;top:0;z-index:20;border-bottom:1px solid #2b5c49}
+header .wrap{display:flex;align-items:center;gap:20px;min-height:72px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:12px;color:inherit;text-decoration:none}
+.logo b{font:600 22px "Playfair Display",serif}.logo b span{color:var(--gold)}
+.logo small{display:block;font-size:11px;color:#c9bfa5;letter-spacing:.04em}
+nav{display:flex;gap:22px;margin-left:auto;flex-wrap:wrap}
+nav a{color:#e8e0c8;text-decoration:none;padding:10px 0}nav a:hover{color:var(--gold)}
+@media(max-width:760px){nav{display:none}header .btn{margin-left:auto;padding:8px 12px;font-size:14px;min-height:40px}header .wrap{flex-wrap:nowrap;min-height:64px}.logo small{display:none}}
+</style>
+<header>
+ <div class="wrap">
+  <a class="logo" href="#top" aria-label="TargetMed Immo, accueil">
+   <svg width="46" height="46" viewBox="0 0 46 46" aria-hidden="true"><circle cx="23" cy="23" r="21.5" fill="#f4efe2" stroke="#c9a45c" stroke-width="2"/><circle cx="23" cy="23" r="17" fill="none" stroke="#c9a45c" stroke-width=".8"/><g fill="none" stroke="#0d3b2c" stroke-width="1.3"><path d="M13 33V19l5-3v17M18 33V13l6-3v23M24 33V16l5 2v15M29 33V22l4 2v9"/><path d="M11 33h24M20 15v16M26 19v12"/></g></svg>
+   <span><b>TargetMed <span>Immo</span></b><small>Promotion immobilière</small></span>
+  </a>
+  <nav><a href="#annonces">Acheter</a><a href="#annonces" data-tr="Location">Louer</a><a href="#vendre">Vendre</a><a href="#profils">MRE et étrangers</a><a href="#programme">Programme neuf</a><a href="#contact">Contact</a></nav>
+  <button class="btn" id="openDepot">Déposer une annonce</button>
+ </div>
+</header>
+
+<style>
+.hero{background:var(--green);color:#f3ecd9;position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(135deg,transparent 0 46px,rgba(201,164,92,.07) 46px 47px)}
+.hero .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:center;padding-top:56px;padding-bottom:64px}
+.hero h1{font-size:clamp(34px,5vw,54px);color:#f6efdc}
+.hero h1 em{color:var(--gold);font-style:normal}
+.hero p{color:#cfd8cf;max-width:46ch;font-size:17px}
+.hero-art{border:1px solid var(--gold);padding:10px;position:relative}
+.hero-art::after{content:"";position:absolute;inset:-14px;border:1px solid rgba(201,164,92,.4);pointer-events:none}
+.show{position:relative;aspect-ratio:1/1;overflow:hidden}
+.show img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.2s}
+.show img.on{opacity:1;animation:kb 7s ease-out forwards}
+.badge{position:absolute;left:-10px;bottom:26px;background:#f6f1e4;color:#14231d;padding:12px 16px;border-left:4px solid var(--gold);box-shadow:0 12px 30px rgba(0,0,0,.3);display:grid;font-size:14px;animation:up .8s .6s both}
+.badge b{font:600 18px "Playfair Display",serif;color:#0d3b2c}.badge a{color:#9c7a35;font-weight:600}
+.dots{position:absolute;right:20px;bottom:20px;display:flex;gap:6px}.dots button{width:12px;height:12px;border-radius:50%;border:1px solid #fff;background:transparent;padding:0}.dots button[aria-current=true]{background:var(--gold);border-color:var(--gold)}
+.hero h1,.hero p,.seg,.hcta,.search{animation:up .8s both}.hero p{animation-delay:.1s}.seg{animation-delay:.2s}.hcta{animation-delay:.3s}.search{animation-delay:.4s}
+.hcta{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}.hcta .ghost{color:#f3ecd9}
+.search{margin-top:28px;background:#f6f1e4;color:#14231d;padding:14px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;border-top:3px solid var(--gold)}
+.search label{display:grid;font-size:13px;color:#5b6a63;gap:2px}
+.search select,.search input{min-height:44px;border:1px solid #d9d0bb;background:#fff;color:#14231d;padding:6px 10px;border-radius:2px}
+.search .btn{align-self:end;background:var(--green);color:#f3ecd9;border-color:var(--green)}
+.seg{display:flex;gap:6px;margin-top:24px;flex-wrap:wrap}
+.seg button{min-height:44px;padding:8px 18px;background:transparent;color:#e8e0c8;border:1px solid #4d7a67;border-radius:2px}
+.seg button[aria-pressed=true]{background:var(--gold);color:#0d2a20;border-color:var(--gold);font-weight:600}
+@media(max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.hero-art{order:-1}.search{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section class="hero" id="top">
+ <div class="wrap">
+  <div>
+   <h1>Votre bien au Maroc, <em>où que vous viviez</em></h1>
+   <p id="heroMsg"></p>
+   <div class="seg" role="group" aria-label="Votre profil">
+    <button data-pro="res" aria-pressed="true">Je vis au Maroc</button>
+    <button data-pro="mre" aria-pressed="false">Je suis MRE</button>
+    <button data-pro="etr" aria-pressed="false">Acheteur étranger</button>
+   </div>
+   <div class="hcta"><a class="btn cta" href="#annonces">Trouver mon bien</a><button class="btn ghost" data-contact="Visite vidéo" id="vidBtn">Visite en vidéo</button></div>
+   <form class="search" id="heroSearch">
+    <label>Transaction<select id="hTr"><option>Achat</option><option>Location</option><option value="">Les deux</option></select></label>
+    <label>Type de bien<select id="hType"><option value="">Tous</option><option>Appartement</option><option>Villa</option><option>Maison</option><option>Magasin</option><option>Bureau</option><option>Riad</option></select></label>
+    <label>Ville<select id="hCity"><option value="">Toutes les villes</option></select></label>
+    <button class="btn" type="submit">Rechercher</button>
+   </form>
+  </div>
+  <div class="hero-art"><div class="show" id="show"><img src="img/rooftop.jpg" alt="Rooftop paysager à Dar Bouazza" class="on"><img src="img/salon.jpg" alt="Salon d'un appartement à Dar Bouazza"><img src="img/facade.jpg" alt="Façade de la résidence"><img src="img/chambre.jpg" alt="Chambre parentale"><img src="img/terrasse.jpg" alt="Terrasse aménagée"></div>
+  <div class="badge"><b>Nouveau</b>Dar Bouazza · dès 96 m²<a href="#programme">Découvrir</a></div><div class="dots" id="dots"></div></div>
+ </div>
+</section>
+
+<style>
+.stats{background:var(--green2);color:#efe7d1}
+.stats .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;padding-top:22px;padding-bottom:22px}
+.stats b{display:block;font:600 30px "Playfair Display",serif;color:var(--gold)}
+.stats span{font-size:14px;color:#c6d0c8}
+@media(max-width:640px){.stats .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section class="stats" aria-label="Chiffres clés">
+ <div class="wrap">
+  <div><b id="nAll">–</b><span>annonces en ligne</span></div>
+  <div><b id="nCity">–</b><span>villes au Maroc</span></div>
+  <div><b data-n="3">3</b><span>profils accompagnés : résidents, MRE, étrangers</span></div>
+  <div><b>Vidéo</b><span>visite à distance sur demande</span></div>
+ </div>
+</section>
+
+<style>
+.mq{background:var(--gold);color:#0d2a20;overflow:hidden;white-space:nowrap;padding:10px 0;font:600 16px "Playfair Display",serif}
+.mq div{display:inline-block;animation:slide 30s linear infinite}.mq span{margin:0 26px}
+</style>
+<div class="mq" aria-hidden="true"><div id="mq"></div></div>
+
+<style>
+#annonces{padding:56px 0}
+.head{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:20px}
+.head h2{font-size:clamp(30px,4vw,42px)}
+.note{font-size:13px;color:var(--mute)}
+.layout{display:grid;grid-template-columns:270px minmax(0,1fr);gap:28px}
+.filters{background:var(--card);border:1px solid var(--line);padding:18px;align-self:start;position:sticky;top:90px;display:grid;gap:14px}
+.filters h3{font-size:20px}
+.filters label{display:grid;gap:4px;font-size:14px;color:var(--mute)}
+.filters select,.filters input{min-height:44px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:6px 10px;border-radius:2px}
+.chk{display:flex!important;align-items:center;gap:10px;min-height:44px;color:var(--ink)!important}
+.chk input{width:20px;height:20px;accent-color:var(--gold)}
+.bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:16px}
+.bar select{min-height:44px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:6px 10px}
+#count{font-weight:600}
+.cur{display:flex}.cur button{min-height:44px;min-width:52px;border:1px solid var(--line);background:var(--card);color:var(--ink)}.cur button[aria-pressed=true]{background:var(--gold);color:#0d2a20;border-color:var(--gold);font-weight:600}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:22px}
+.card{background:var(--card);border:1px solid var(--line);display:flex;flex-direction:column;transition:transform .2s,box-shadow .2s}
+.card:hover{transform:translateY(-3px);box-shadow:0 14px 30px rgba(13,59,44,.15)}
+.ph{position:relative;aspect-ratio:4/3;overflow:hidden;background:var(--green)}
+.ph svg,.ph img{width:100%;height:100%;display:block;object-fit:cover}
+.tag{position:absolute;left:10px;top:10px;background:var(--green);color:#f3ecd9;font-size:12px;padding:4px 10px;border:1px solid var(--gold)}
+.tag.neuf{background:var(--gold);color:#0d2a20}
+.fav{position:absolute;right:8px;top:6px;width:44px;height:44px;border:0;background:transparent;display:grid;place-items:center}
+.fav svg{width:26px;height:26px}
+.body{padding:16px;display:grid;gap:6px;flex:1}
+.price{font:600 22px "Playfair Display",serif;color:var(--gold2)}
+.card h3{font:600 17px Jost,sans-serif}
+.loc{font-size:14px;color:var(--mute)}
+.specs{display:flex;gap:14px;flex-wrap:wrap;font-size:14px;border-top:1px solid var(--line);padding-top:10px;margin-top:auto}
+.card .btn{margin:0 16px 16px;background:transparent;color:var(--ink)}
+.card .btn:hover{background:var(--gold);color:#0d2a20}
+.empty{padding:40px;text-align:center;border:1px dashed var(--line);color:var(--mute)}
+.mfilter{display:none}
+@media(max-width:900px){.layout{grid-template-columns:minmax(0,1fr)}.filters{position:static;display:none}.filters.open{display:grid}.mfilter{display:inline-flex;align-items:center}}
+</style>
+<section id="annonces">
+ <div class="wrap">
+  <div class="head">
+   <div><h2>Biens à vendre et à louer au Maroc</h2><div class="note">Biens situés au Maroc uniquement. Annonces d'exemple pour le prototype, sauf le programme de Dar Bouazza. Équivalent en euros indicatif : 1 € ≈ 11 MAD (décembre 2026).</div></div>
+  </div>
+  <div class="layout">
+   <aside class="filters" id="filters" aria-label="Filtres">
+    <h3>Affiner</h3>
+    <label>Ville<select id="fCity"><option value="">Toutes les villes</option></select></label>
+    <label>Transaction<select id="fTr"><option value="">Achat et location</option><option>Achat</option><option>Location</option></select></label>
+    <label>Type de bien<select id="fType"><option value="">Tous</option><option>Appartement</option><option>Villa</option><option>Maison</option><option>Magasin</option><option>Bureau</option><option>Riad</option><option>Terrain</option></select></label>
+    <label>Quartier ou mot-clé<input id="fQ" placeholder="ex. Anfa, vue mer"></label>
+    <label>Budget maximum<input id="fB" type="number" min="0" step="100000" placeholder="en dirhams"></label>
+    <label>Surface minimum (m²)<input id="fS" type="number" min="0" step="10" placeholder="ex. 80"></label>
+    <label>Pièces minimum<select id="fP"><option value="0">Indifférent</option><option value="2">2+</option><option value="3">3+</option><option value="4">4+</option><option value="5">5+</option></select></label>
+    <label class="chk"><input type="checkbox" id="fNeuf"> Programmes neufs uniquement</label>
+    <label class="chk"><input type="checkbox" id="fFav"> Mes favoris</label>
+    <button class="btn ghost" id="reset" type="button">Réinitialiser</button>
+   </aside>
+   <div>
+    <div class="bar">
+     <span id="count"></span>
+     <button class="btn ghost mfilter" id="toggleF" type="button" aria-expanded="false">Filtres</button>
+     <div class="cur" role="group" aria-label="Devise"><button data-cur="MAD" aria-pressed="true">MAD</button><button data-cur="EUR" aria-pressed="false">€</button></div>
+     <label style="margin-left:auto">Trier <select id="sort"><option value="rec">Plus récentes</option><option value="pa">Prix croissant</option><option value="pd">Prix décroissant</option><option value="s">Surface</option></select></label>
+    </div>
+    <div class="grid" id="grid"></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<style>
+#profils{padding:64px 0;background:var(--card);border-block:1px solid var(--line)}
+#profils h2,#vendre h2{font-size:clamp(30px,4vw,42px);margin-bottom:10px}
+.pcols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:26px}
+.pc{border:1px solid var(--line);border-top:3px solid var(--gold);padding:22px;background:var(--bg);transition:box-shadow .2s}
+.pc.on{box-shadow:0 0 0 2px var(--gold)}
+.pc h3{font-size:22px;margin-bottom:10px}
+.pc ul{margin:0;padding-left:18px;display:grid;gap:8px}
+.pc .btn{margin-top:16px}
+@media(max-width:860px){.pcols{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="profils" class="rv">
+ <div class="wrap">
+  <h2>Un accompagnement selon votre situation</h2>
+  <p class="note">Les démarches légales et bancaires sont à confirmer avec le notaire et la banque pour chaque dossier.</p>
+  <div class="pcols">
+   <div class="pc" data-p="res"><h3>Vous vivez au Maroc</h3><ul><li>Recherche ciblée et visites groupées sur une journée</li><li>Mise en relation avec les banques pour le crédit immobilier</li><li>Estimation gratuite si vous vendez pour racheter</li><li>Suivi jusqu'à la signature chez le notaire</li></ul><button class="btn" data-contact="Accompagnement résident" data-prof="Résident au Maroc">Être rappelé</button></div>
+   <div class="pc" data-p="mre" style="transition-delay:.1s"><h3>Vous êtes MRE</h3><ul><li>Visite en vidéo en direct, avant de vous déplacer</li><li>Rendez-vous calés sur vos congés au Maroc</li><li>Achat ou vente possible par procuration</li><li>Orientation vers les offres de crédit dédiées aux MRE</li><li>Gestion locative de votre bien pendant votre absence</li></ul><button class="btn" data-contact="Accompagnement MRE" data-prof="MRE">Parler à un conseiller</button></div>
+   <div class="pc" data-p="etr"><h3>Vous êtes étranger</h3><ul><li>Sélection de biens titrés, avec titre foncier vérifié</li><li>Accompagnement en français et en anglais</li><li>Coordination avec notaire et banque pour le transfert des fonds en devises</li><li>Conseil sur les villes : Marrakech, Tanger, Agadir, Casablanca</li></ul><button class="btn" data-contact="Accompagnement acheteur étranger" data-prof="Acheteur étranger">Démarrer mon projet</button></div>
+  </div>
+ </div>
+</section>
+
+<style>
+#vendre{padding:64px 0}
+#vendre .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:40px;align-items:start}
+.ok2{grid-column:1/-1;background:var(--green);color:#f3ecd9;padding:12px;display:none}
+@media(max-width:860px){#vendre .wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="vendre" class="rv">
+ <div class="wrap">
+  <div>
+   <h2>Vendez ou louez votre bien, même depuis l'étranger</h2>
+   <p>Décrivez votre bien : un conseiller vous rappelle avec une estimation, organise les photos et les visites, et vous tient informé à chaque étape.</p>
+   <div class="steps"><div><b>1</b><span>Estimation sous 48 h ouvrées.</span></div><div><b>2</b><span>Photos, annonce et diffusion sur TargetMed Immo.</span></div><div><b>3</b><span>Visites, négociation et signature, sur place ou par procuration.</span></div></div>
+  </div>
+  <form class="box" id="vForm">
+   <label>Type de bien<select id="vType"><option>Appartement</option><option>Villa</option><option>Maison</option><option>Riad</option><option>Magasin</option><option>Bureau</option><option>Terrain</option></select></label>
+   <label>Ville<select id="vCity"></select></label>
+   <label>Surface (m²)<input id="vS" type="number" min="1"></label>
+   <label>Projet<select id="vWhat"><option>Vendre</option><option>Mettre en location</option></select></label>
+   <label>Vous résidez<select id="vRes"><option>Au Maroc</option><option>À l'étranger (MRE)</option><option>À l'étranger (non marocain)</option></select></label>
+   <label>Téléphone ou WhatsApp<input id="vTel" type="tel" autocomplete="tel"></label>
+   <button class="btn cta full" type="submit">Recevoir mon estimation gratuite</button>
+   <div class="ok2" id="vOk" role="status">Prototype : la demande n'est pas envoyée. Dans la version finale, elle arrivera dans votre espace agence.</div>
+  </form>
+ </div>
+</section>
+
+<style>
+#programme{background:var(--green);color:#f1ead6;padding:64px 0;position:relative;overflow:hidden}
+#programme::before{content:"";position:absolute;inset:18px;border:1px solid rgba(201,164,92,.5);pointer-events:none}
+#programme .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:40px;align-items:center;position:relative}
+#programme h2{font-size:clamp(30px,4vw,44px);color:var(--gold)}
+#programme p{color:#cbd6cd}
+.lots{display:grid;gap:14px;margin:24px 0}
+.lot{display:flex;gap:16px;align-items:center;border-top:1px solid #2c5d4a;padding-top:14px}
+.lot i{width:52px;height:52px;border-radius:50%;background:var(--gold);display:grid;place-items:center;flex:none}
+.lot b{font:600 21px "Playfair Display",serif;display:block;color:#f6efdc}
+.lot span{color:#cbd6cd}
+.feat{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.feat div{border:1px solid rgba(201,164,92,.6);padding:14px}
+.feat svg{width:100%;height:auto;display:block;margin-bottom:8px}
+.feat small{font-size:13px;color:#e2d6b4}
+@media(max-width:860px){#programme .wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="programme">
+ <div class="wrap">
+  <div>
+   <h2>Appartements et magasins à vendre à Dar Bouazza</h2>
+   <p>Une résidence neuve avec magasins en façade, rooftop paysager, espaces à vivre modulables, cuisine moderne équipée et salles de bain design.</p><p><b style="color:var(--gold)">Visite et informations : 06 61 32 32 67</b></p>
+   <div class="lots">
+    <div class="lot"><i><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#0d2a20" stroke-width="1.6"><path d="M4 21V5l8-3 8 3v16M9 21v-5h6v5M8 8h2M14 8h2M8 12h2M14 12h2"/></svg></i><div><b>Appartements</b><span>104 m² et 96 m²</span></div></div>
+    <div class="lot"><i><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#0d2a20" stroke-width="1.6"><path d="M3 9l2-5h14l2 5M4 9v12h16V9M3 9h18M9 21v-6h6v6"/></svg></i><div><b>Magasins</b><span>47 m² et 50 m², avec cave et mezzanine</span></div></div>
+   </div>
+   <button class="btn cta" data-open="ma1">Voir les lots et les photos</button>
+   <button class="btn ghost" data-contact="Programme Dar Bouazza" style="color:#f1ead6">Être rappelé</button>
+  </div>
+  <div class="feat" id="feat"></div>
+ </div>
+</section>
+
+<style>
+.band{background:linear-gradient(120deg,#0d3b2c,#14513d 60%,#0d3b2c);color:#f3ecd9;padding:56px 0;text-align:center;position:relative;overflow:hidden}
+.band::before{content:"";position:absolute;inset:-50%;background:radial-gradient(circle at 30% 50%,rgba(201,164,92,.25),transparent 40%);animation:kb 8s ease-in-out infinite alternate}
+.band .wrap{position:relative}
+.band h2{font-size:clamp(30px,4.5vw,48px);color:#f6efdc}.band h2 em{color:var(--gold);font-style:normal}
+.band p{color:#cbd6cd;max-width:56ch;margin:12px auto 24px}
+.band .row{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.band .ghost{color:#f3ecd9}
+</style>
+<section class="band rv">
+ <div class="wrap">
+  <h2>Votre estimation <em>offerte</em> en 48 heures</h2>
+  <p>Que vous viviez à Casablanca, à Paris ou à Bruxelles, un conseiller TargetMed évalue votre bien et vous propose un plan de vente clair.</p>
+  <div class="row"><a class="btn cta" href="#vendre">J'estime mon bien gratuitement</a><a class="btn ghost" href="https://wa.me/212661323267">Écrire sur WhatsApp</a></div>
+ </div>
+</section>
+
+<style>
+#contact{padding:64px 0}
+#contact .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:40px}
+#contact h2{font-size:clamp(30px,4vw,42px);margin-bottom:12px}
+.steps{display:grid;gap:12px;margin-top:20px}
+.steps div{display:flex;gap:14px;align-items:baseline}
+.steps b{font:600 24px "Playfair Display",serif;color:var(--gold2);flex:none;width:28px}
+form.box{background:var(--card);border:1px solid var(--line);border-top:3px solid var(--gold);padding:22px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+form.box label{display:grid;gap:4px;font-size:14px;color:var(--mute)}
+form.box .full{grid-column:1/-1}
+form.box input,form.box select,form.box textarea{min-height:44px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:8px 10px;border-radius:2px}
+.ok{grid-column:1/-1;background:var(--green);color:#f3ecd9;padding:12px;display:none}
+@media(max-width:760px){#contact .wrap,form.box{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="contact" class="rv">
+ <div class="wrap">
+  <div>
+   <h2>Parlons de votre projet</h2>
+   <p>Achat, location ou mise en vente au Maroc : un conseiller vous répond, au Maroc comme à l'étranger, et organise la visite sur place ou en vidéo.</p>
+   <div class="steps">
+    <div><b>1</b><span>Vous décrivez votre recherche ou votre bien.</span></div>
+    <div><b>2</b><span>Nous sélectionnons les biens ou estimons le vôtre.</span></div>
+    <div><b>3</b><span>Visite, offre et accompagnement jusqu'à la signature.</span></div>
+   </div>
+  </div>
+  <form class="box" id="cForm">
+   <label>Nom complet<input id="cName" required autocomplete="name"></label>
+   <label>Téléphone ou WhatsApp<input id="cTel" type="tel" required autocomplete="tel"></label>
+   <label class="full">E-mail<input id="cMail" type="email" autocomplete="email"></label>
+   <label>Je souhaite<select id="cWhat"><option>Acheter</option><option>Louer</option><option>Vendre</option><option>Mettre en location</option></select></label>
+   <label>Mon profil<select id="cProf"><option>Résident au Maroc</option><option>MRE</option><option>Acheteur étranger</option></select></label>
+   <label class="full">Pays de résidence<input id="cCountry" autocomplete="country-name" placeholder="ex. France, Belgique, Maroc"></label>
+   <label class="full">Message<textarea id="cMsg" rows="4"></textarea></label>
+   <button class="btn cta full" type="submit">Être rappelé sous 24 h</button>
+   <div class="ok" id="cOk" role="status">Prototype : la demande n'est pas envoyée. Dans la version finale, elle arrivera dans votre espace agence.</div>
+  </form>
+ </div>
+</section>
+
+<style>
+footer{background:#071c15;color:#b8c2ba;padding:36px 0;font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+footer b{color:var(--gold);font:600 18px "Playfair Display",serif}
+</style>
+<footer><div class="wrap"><div><b>TargetMed Immo</b><br>Promotion immobilière au Maroc · Résidents, MRE et étrangers</div><div>Acheter · Louer · Vendre · Programmes neufs · Accompagnement MRE et étrangers</div><div>© 2026 TargetMed Immo</div></div></footer>
+
+<style>
+dialog{border:0;padding:0;max-width:min(920px,94vw);width:100%;background:var(--card);color:var(--ink);border-top:4px solid var(--gold)}
+dialog::backdrop{background:rgba(4,20,14,.7)}
+.dg{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)}
+.dg .ph{aspect-ratio:auto;min-height:320px}
+.dg .in{padding:24px;display:grid;gap:10px;align-content:start}
+.dg h3{font-size:26px}
+.x{position:absolute;right:8px;top:8px;width:44px;height:44px;border:0;background:var(--gold);color:#0d2a20;font-size:22px;z-index:2}
+.gal{display:flex;overflow-x:auto;scroll-snap-type:x mandatory}.gal img{flex:0 0 100%;scroll-snap-align:start;height:100%;max-height:520px}
+.dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:8px 0}
+.dl div{border:1px solid var(--line);padding:8px}
+.dl small{display:block;color:var(--mute);font-size:13px}
+#depForm{padding:24px;grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(max-width:720px){.dg{grid-template-columns:minmax(0,1fr)}.dg .ph{min-height:220px}#depForm{grid-template-columns:minmax(0,1fr)}}
+</style>
+<style>
+.wa{position:fixed;right:18px;bottom:18px;z-index:30;display:flex;align-items:center;gap:10px;background:#25d366;color:#fff;text-decoration:none;border-radius:40px;padding:10px 18px 10px 12px;font-weight:600;box-shadow:0 10px 26px rgba(0,0,0,.3);animation:pulse 2.4s infinite}
+.wa svg{width:30px;height:30px}
+.mbar{display:none}
+@media(max-width:700px){.wa span{display:none}.wa{bottom:80px;padding:12px}.mbar{display:grid;grid-template-columns:1fr 1fr;position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--green);padding:8px;gap:8px;border-top:2px solid var(--gold)}footer{padding-bottom:90px}}
+</style>
+<a class="wa" href="https://wa.me/212661323267" aria-label="Écrire sur WhatsApp au 06 61 32 32 67"><svg viewBox="0 0 32 32" fill="#fff"><path d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.6c-2 0-4-.6-5.7-1.6l-.4-.2-3.9 1 1-3.8-.3-.4A10.6 10.6 0 1 1 16 26.6zm5.8-7.9c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7 0a8.7 8.7 0 0 1-4.3-3.8c-.3-.6.3-.5 1-1.7.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.7 3.7 0 0 0-1.1 2.7 6.4 6.4 0 0 0 1.3 3.4 14.6 14.6 0 0 0 5.6 5c2.1.9 2.9 1 4 .8a3.4 3.4 0 0 0 2.2-1.6 2.8 2.8 0 0 0 .2-1.6c-.1-.2-.3-.3-.6-.5z"/></svg><span>06 61 32 32 67</span></a>
+<div class="mbar"><a class="btn cta" href="#annonces" style="text-align:center;font-size:15px;padding:10px">Trouver un bien</a><a class="btn" href="#vendre" style="text-align:center;background:transparent;color:#f3ecd9">Vendre</a></div>
+<dialog id="dlg"><button class="x" data-close aria-label="Fermer">×</button><div id="dlgBody"></div></dialog>
+<dialog id="dep"><button class="x" data-close aria-label="Fermer">×</button>
+ <form class="box" id="depForm" style="border:0">
+  <h3 class="full" style="font-size:26px">Déposer une annonce</h3>
+  <label>Type de bien<select id="dType"><option>Appartement</option><option>Villa</option><option>Maison</option><option>Magasin</option><option>Bureau</option><option>Riad</option></select></label>
+  <label>Transaction<select id="dTr"><option>Achat</option><option>Location</option></select></label>
+  <label>Ville<select id="dCity"></select></label>
+  <label>Quartier<input id="dQ"></label>
+  <label>Surface (m²)<input id="dS" type="number" min="1" required></label>
+  <label>Prix (MAD)<input id="dPrice" type="number" min="0" required></label>
+  <label class="full">Titre<input id="dTitle" required placeholder="ex. Appartement lumineux avec terrasse"></label>
+  <button class="btn full" type="submit">Publier dans le prototype</button>
+  <div class="note full">L'annonce s'ajoute à la liste sur cet écran uniquement.</div>
+ </form>
+</dialog>
+
+<script>
+{
+const L=[
+{id:'ma1',c:'Dar Bouazza',q:'Résidence TargetMed',t:'Appartement',tr:'Achat',p:0,s:104,r:4,b:2,neuf:1,ti:'Appartement neuf 104 m², cuisine équipée',im:['render','salon','sejour','chambre','terrasse','sdb'],d:'Grand espace à vivre modulable, cuisine moderne équipée, salle de bain design. Résidence neuve avec magasins en façade.',h:1},
+{id:'ma2',c:'Dar Bouazza',q:'Résidence TargetMed',t:'Appartement',tr:'Achat',p:0,s:96,r:3,b:2,neuf:1,ti:'Appartement neuf 96 m²',im:['rooftop','sejour','salon','chambre','sdb','aerien'],d:'Séjour modulable, rooftop paysager, cuisine moderne équipée et salle de bain design, dans une résidence neuve.',h:1},
+{id:'ma3',c:'Dar Bouazza',q:'Résidence TargetMed',t:'Magasin',tr:'Achat',p:0,s:47,r:1,b:0,neuf:1,ti:'Magasin 47 m² sur façade, cave et mezzanine',im:['facade','aerien'],d:'Local commercial en rez-de-chaussée, vitrine sur rue, avec cave et mezzanine.',h:1},
+{id:'ma4',c:'Dar Bouazza',q:'Résidence TargetMed',t:'Magasin',tr:'Achat',p:0,s:50,r:1,b:0,neuf:1,ti:'Magasin 50 m² sur façade, cave et mezzanine',im:['aerien','facade'],d:'Local commercial en rez-de-chaussée, grande vitrine, avec cave et mezzanine.',h:1},
+{id:'ma5',c:'Casablanca',q:'Anfa',t:'Villa',tr:'Achat',p:9800000,s:420,r:7,b:4,ti:'Villa avec jardin et piscine',d:'Villa contemporaine sur terrain arboré, piscine, garage double.',h:2},
+{id:'ma6',c:'Casablanca',q:'Maârif',t:'Appartement',tr:'Location',p:12500,s:110,r:4,b:2,ti:'Appartement meublé proche tramway',d:'Lumineux, entièrement meublé, parking en sous-sol.',h:3},
+{id:'ma7',c:'Marrakech',q:'Médina',t:'Riad',tr:'Achat',p:4200000,s:280,r:6,b:5,ti:'Riad rénové avec patio et terrasse',d:'Patio planté, fontaine, terrasse panoramique sur l\'Atlas.',h:4},
+{id:'ma8',c:'Rabat',q:'Hay Riad',t:'Appartement',tr:'Achat',p:1650000,s:135,r:4,b:2,ti:'Appartement familial avec balcon',d:'Résidence sécurisée, proche écoles et commerces.',h:3},
+{id:'ma9',c:'Tanger',q:'Malabata',t:'Bureau',tr:'Location',p:18000,s:160,r:5,b:1,ti:'Plateau de bureaux vue mer',d:'Open space, 4 bureaux fermés, salle de réunion.',h:5},
+{id:'ma10',c:'Bouskoura',q:'Ville Verte',t:'Villa',tr:'Location',p:28000,s:300,r:6,b:3,ti:'Villa en résidence fermée',d:'Golf à proximité, jardin, piscine commune.',h:2},
+{id:'ma11',c:'Agadir',q:'Founty',t:'Appartement',tr:'Achat',p:1450000,s:95,r:3,b:2,ti:'Appartement vue mer avec piscine',d:'Résidence fermée face à l\'océan, piscine et gardiennage.',h:4},
+{id:'ma12',c:'Marrakech',q:'Route de l\'Ourika',t:'Villa',tr:'Achat',p:6900000,s:380,r:6,b:5,ti:'Villa contemporaine avec vue Atlas',d:'Terrain de 2 000 m², piscine chauffée, oliviers.',h:2},
+{id:'ma13',c:'Tanger',q:'Achakar',t:'Appartement',tr:'Location',p:9500,s:85,r:3,b:2,ti:'Appartement meublé près des plages',d:'Terrasse, résidence avec piscine, idéal location saisonnière.',h:3},
+{id:'ma14',c:'Casablanca',q:'Gauthier',t:'Bureau',tr:'Achat',p:3100000,s:140,r:5,b:1,ti:'Plateau de bureaux en centre-ville',d:'Immeuble de standing, ascenseur, deux places de parking.',h:5},
+{id:'ma15',c:'Fès',q:'Médina',t:'Riad',tr:'Achat',p:2300000,s:240,r:6,b:4,ti:'Riad traditionnel à restaurer en partie',d:'Zellige et bois sculpté d\'origine, terrasse sur la médina.',h:4},
+{id:'ma16',c:'Bouskoura',q:'Golf City',t:'Terrain',tr:'Achat',p:2600000,s:520,r:0,b:0,ti:'Terrain titré pour villa',d:'Lot viabilisé en résidence fermée, titre foncier.',h:7},
+];
+L.forEach((x,i)=>x.o=i);
+const $=i=>document.getElementById(i);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let favs=[];try{favs=JSON.parse(localStorage.getItem('tm-favs')||'[]')}catch(e){}
+const saveF=()=>{try{localStorage.setItem('tm-favs',JSON.stringify(favs))}catch(e){}};
+const RATE=11;let CUR='MAD';
+const fmt=v=>CUR==='EUR'?'≈ '+Math.round(v/RATE).toLocaleString('fr-FR')+' €':v.toLocaleString('fr-FR')+' MAD';
+const price=x=>x.p?fmt(x.p)+(x.tr==='Location'?' / mois':''):'Prix sur demande';
+
+/* procedural building illustrations */
+const pal=[['#e9d8ae','#d7d2c6','#2f5d6e'],['#f0d9b5','#efe8dc','#3e6f62'],['#dfe6e1','#c9bca4','#304a55'],['#f3dcc0','#d9c4a3','#2a4a3d'],['#e6d3b0','#e8c9a5','#365f4f'],['#d9e2e4','#cfc9bd','#22394a'],['#e8dcc4','#ddd3c0','#2c4f5c'],['#e3dbc9','#c7a98a','#3c5a48']];
+function art(x,big){
+ if(x.im)return `<img src="img/${x.im[0]}.jpg" alt="${esc(x.ti)}" loading="lazy">`;
+ const [sky,wall,gl]=pal[(x.h+x.o)%pal.length],W=400,H=300;let g='';
+ g+=`<rect width="${W}" height="${H}" fill="${sky}"/><circle cx="${320-x.o*7%80}" cy="60" r="28" fill="#f6e3a6" opacity=".8"/>`;
+ if(x.t==='Terrain'){g+=`<rect x="0" y="150" width="${W}" height="150" fill="#b9a273"/><path d="M60 270L120 170h200l40 100z" fill="#cdb98a" stroke="#c9a45c" stroke-width="3" stroke-dasharray="8 6"/><circle cx="80" cy="150" r="22" fill="#5f7f4f"/><circle cx="340" cy="150" r="18" fill="#5f7f4f"/>`}
+ else if(x.t==='Villa'||x.t==='Maison'){
+  g+=`<rect x="0" y="230" width="${W}" height="70" fill="#6f8d64"/><rect x="70" y="120" width="260" height="120" fill="${wall}"/>`;
+  g+=x.t==='Villa'?`<rect x="60" y="110" width="280" height="14" fill="#8a8579"/><rect x="220" y="80" width="110" height="40" fill="${wall}"/><rect x="230" y="88" width="90" height="26" fill="${gl}"/><rect x="40" y="250" width="160" height="26" fill="#5fa6b5" opacity=".85"/>`:`<path d="M60 124L200 60l140 64z" fill="#8a4b3a"/>`;
+  g+=`<rect x="95" y="150" width="70" height="50" fill="${gl}"/><rect x="190" y="160" width="40" height="80" fill="#5a3e2b"/><rect x="250" y="150" width="60" height="50" fill="${gl}"/>`;
+  g+=`<circle cx="40" cy="210" r="26" fill="#4f7a4a"/><circle cx="360" cy="215" r="22" fill="#4f7a4a"/>`;
+ }else if(x.t==='Riad'){
+  g+=`<rect x="0" y="0" width="${W}" height="${H}" fill="#d9a06a"/><rect x="40" y="40" width="320" height="260" fill="#c9875a"/><rect x="130" y="230" width="140" height="70" fill="#5fa6b5"/>`;
+  for(let i=0;i<4;i++)g+=`<path d="M${60+i*80} 210v-80a30 30 0 0 1 60 0v80z" fill="#7a4a30"/>`;
+  g+=`<circle cx="200" cy="265" r="10" fill="#e9f3f3"/><rect x="40" y="40" width="320" height="10" fill="${'#c9a45c'}"/>`;
+ }else{
+  const fl=x.t==='Bureau'?6:5,top=40;
+  g+=`<rect x="0" y="262" width="${W}" height="38" fill="#8c8a82"/><rect x="50" y="${top}" width="300" height="222" fill="${wall}"/>`;
+  for(let f=0;f<fl;f++){const y=top+12+f*34;if(f===fl-1&&x.t==='Magasin')break;
+   if(x.t==='Bureau')g+=`<rect x="62" y="${y}" width="276" height="24" fill="${gl}"/><path d="M${131} ${y}v24M200 ${y}v24M269 ${y}v24" stroke="${wall}" stroke-width="3"/>`;
+   else for(let k=0;k<4;k++)g+=`<rect x="${66+k*70}" y="${y}" width="50" height="24" fill="${gl}"/><rect x="${62+k*70}" y="${y+24}" width="58" height="3" fill="#8f8a7e"/>`;}
+  if(x.t==='Magasin')g+=`<rect x="50" y="200" width="300" height="62" fill="#3a3a38"/><rect x="64" y="212" width="130" height="50" fill="${gl}"/><rect x="206" y="212" width="130" height="50" fill="${gl}"/><rect x="50" y="196" width="300" height="5" fill="#c9a45c"/>`;
+ }
+ return `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid slice" role="img" aria-label="${esc(x.t+' à '+x.c)}">${g}</svg>`;
+}
+
+const heart=on=>`<svg viewBox="0 0 24 24" fill="${on?'#c9a45c':'rgba(13,42,32,.45)'}" stroke="#f6efdc" stroke-width="1.6"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>`;
+const specs=x=>`<span>${x.s} m²</span>${x.r>1?`<span>${x.r} pièces</span>`:''}${x.t==='Terrain'?'<span>Titre foncier</span>':''}${x.b?`<span>${x.b} sdb</span>`:''}`;
+
+function card(x){const f=favs.includes(x.id);
+ return `<article class="card"><div class="ph">${art(x)}<span class="tag ${x.neuf?'neuf':''}">${x.neuf?'Programme neuf':x.tr==='Location'?'À louer':'À vendre'}</span><button class="fav" data-fav="${x.id}" aria-pressed="${f}" aria-label="Ajouter aux favoris">${heart(f)}</button></div>
+ <div class="body"><div class="price">${esc(price(x))}</div><h3>${esc(x.ti)}</h3><div class="loc">${esc(x.q)}, ${esc(x.c)}</div><div class="specs">${specs(x)}</div></div>
+ <button class="btn" data-open="${x.id}">Voir le bien</button></article>`}
+
+const F=['fCity','fB','fTr','fType','fQ','fS','fP','fNeuf','fFav','sort'];
+function render(){
+ const ci=$('fCity').value,bu=+$('fB').value||0,tr=$('fTr').value,t=$('fType').value,q=$('fQ').value.trim().toLowerCase(),s=+$('fS').value||0,p=+$('fP').value,n=$('fNeuf').checked,fv=$('fFav').checked,so=$('sort').value;
+ let r=L.filter(x=>(!ci||x.c===ci)&&(!bu||(x.p&&x.p<=bu))&&(!tr||x.tr===tr)&&(!t||x.t===t)&&(!q||(x.c+' '+x.q+' '+x.ti).toLowerCase().includes(q))&&x.s>=s&&(x.r>=p)&&(!n||x.neuf)&&(!fv||favs.includes(x.id)));
+ const pv=x=>x.p||Infinity;
+ r.sort(so==='pa'?(a,b)=>pv(a)-pv(b):so==='pd'?(a,b)=>(b.p||0)-(a.p||0):so==='s'?(a,b)=>b.s-a.s:(a,b)=>a.o-b.o);
+ $('grid').innerHTML=r.length?r.map(card).join(''):'<div class="empty">Aucun bien ne correspond. Élargissez vos critères.</div>';
+ $('count').textContent=r.length+(r.length>1?' biens':' bien');
+ $('nAll').textContent=L.length;$('nCity').textContent=new Set(L.map(x=>x.c)).size;
+}
+F.forEach(i=>{$(i).addEventListener('input',render);$(i).addEventListener('change',render)});
+$('reset').onclick=()=>{['fCity','fB','fTr','fType','fQ','fS'].forEach(i=>$(i).value='');$('fP').value='0';$('fNeuf').checked=$('fFav').checked=false;render()};
+$('toggleF').onclick=e=>{const o=$('filters').classList.toggle('open');e.currentTarget.setAttribute('aria-expanded',o)};
+const MSG={res:'Achetez, vendez ou louez partout au Maroc, avec un conseiller qui organise les visites et le lien avec la banque et le notaire.',mre:'Vous vivez à l\'étranger ? Visitez en vidéo, achetez ou vendez par procuration et faites gérer votre bien pendant votre absence.',etr:'Vous cherchez au Maroc ? Biens titrés, accompagnement en français et en anglais, et coordination avec le notaire pour le transfert des fonds.'};
+const setPro=p=>{$('heroMsg').textContent=MSG[p];document.querySelectorAll('.seg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.pro===p));document.querySelectorAll('.pc').forEach(c=>c.classList.toggle('on',c.dataset.p===p));if(p!=='res'){CUR='EUR';syncCur()}else{CUR='MAD';syncCur()}};
+document.querySelectorAll('.seg button').forEach(b=>b.onclick=()=>setPro(b.dataset.pro));
+const syncCur=()=>{document.querySelectorAll('.cur button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.cur===CUR));$('fB').placeholder=CUR==='EUR'?'en dirhams (1 € ≈ 11 MAD)':'en dirhams';render()};
+document.querySelectorAll('.cur button').forEach(b=>b.onclick=()=>{CUR=b.dataset.cur;syncCur()});
+const cities=[...new Set(L.map(x=>x.c))].sort((a,b)=>a.localeCompare(b,'fr'));
+const opts=cities.map(c=>`<option>${esc(c)}</option>`).join('');
+['fCity','hCity'].forEach(i=>$(i).insertAdjacentHTML('beforeend',opts));['vCity','dCity'].forEach(i=>$(i).innerHTML=opts);
+$('vForm').onsubmit=e=>{e.preventDefault();$('vOk').style.display='block';e.target.reset()};
+$('heroSearch').onsubmit=e=>{e.preventDefault();$('fTr').value=$('hTr').value;$('fType').value=$('hType').value;$('fCity').value=$('hCity').value;render();$('annonces').scrollIntoView({behavior:'smooth'})};
+document.querySelectorAll('nav a[data-tr]').forEach(a=>a.onclick=()=>{$('fTr').value=a.dataset.tr;render()});
+
+function openD(id){const x=L.find(y=>y.id===id);if(!x)return;
+ const gal=x.im?`<div class="ph gal">${x.im.map(i=>`<img src="img/${i}.jpg" alt="${esc(x.ti)}">`).join('')}</div>`:`<div class="ph">${art(x)}</div>`;
+ $('dlgBody').innerHTML=`<div class="dg">${gal}<div class="in"><div class="price">${esc(price(x))}</div><h3>${esc(x.ti)}</h3><div class="loc">${esc(x.q)}, ${esc(x.c)}</div><p>${esc(x.d)}</p>
+ <div class="dl"><div><small>Type</small>${esc(x.t)}</div><div><small>Surface</small>${x.s} m²</div><div><small>Pièces</small>${x.r}</div><div><small>Transaction</small>${esc(x.tr)}</div></div>
+ ${x.im?'<div class="note">Faites défiler les photos horizontalement. Visite et informations : 06 61 32 32 67</div>':''}<button class="btn" data-contact="${esc(x.ti+' – '+x.c)}">Demander une visite</button></div></div>`;
+ $('dlg').showModal()}
+document.addEventListener('click',e=>{
+ const o=e.target.closest('[data-open]');if(o){openD(o.dataset.open);return}
+ const fv=e.target.closest('[data-fav]');if(fv){const id=fv.dataset.fav;favs=favs.includes(id)?favs.filter(i=>i!==id):[...favs,id];saveF();render();return}
+ const c=e.target.closest('[data-contact]');if(c){document.querySelectorAll('dialog[open]').forEach(d=>d.close());$('cMsg').value='Bonjour, je suis intéressé(e) par : '+c.dataset.contact+'.';if(c.dataset.prof)$('cProf').value=c.dataset.prof;$('contact').scrollIntoView({behavior:'smooth'});setTimeout(()=>$('cName').focus(),400);return}
+ if(e.target.closest('[data-close]'))e.target.closest('dialog').close();
+});
+document.querySelectorAll('dialog').forEach(d=>d.addEventListener('click',e=>{if(e.target===d)d.close()}));
+$('cForm').onsubmit=e=>{e.preventDefault();$('cOk').style.display='block';e.target.reset()};
+$('openDepot').onclick=()=>$('dep').showModal();
+$('depForm').onsubmit=e=>{e.preventDefault();
+ const x={id:'u'+Date.now(),c:$('dCity').value,q:$('dQ').value||'Nouvelle annonce',t:$('dType').value,tr:$('dTr').value,p:+$('dPrice').value,s:+$('dS').value,r:3,b:1,ti:$('dTitle').value,d:'Annonce déposée depuis le prototype.',h:L.length,o:-1};
+ L.unshift(x);e.target.reset();$('dep').close();$('fCity').value='';$('sort').value='rec';render();$('annonces').scrollIntoView({behavior:'smooth'})};
+
+/* programme features */
+const ft=[['facade','Magasins sur façade'],['salon','Grand espace à vivre modulable'],['chambre','Chambre parentale'],['sdb','Salle de bain design']];
+$('feat').innerHTML=ft.map(([f,n])=>`<div><img src="img/${f}.jpg" alt="${n}" style="width:100%;aspect-ratio:4/3;object-fit:cover;display:block;margin-bottom:8px"><small>${n}</small></div>`).join('');
+
+addEventListener('claude:export',e=>e.detail.setRows('#grid',L.map(x=>({Titre:x.ti,Ville:x.c,Quartier:x.q,Type:x.t,Transaction:x.tr,Prix:price(x),Surface:x.s+' m²',Pièces:x.r}))));
+setPro('res');
+const sl=[...document.querySelectorAll('#show img')];let si=0;
+$('dots').innerHTML=sl.map((_,i)=>`<button aria-label="Photo ${i+1}" data-s="${i}"></button>`).join('');
+const go=i=>{sl[si].classList.remove('on');si=(i+sl.length)%sl.length;const im=sl[si];im.classList.remove('on');void im.offsetWidth;im.classList.add('on');document.querySelectorAll('#dots button').forEach((b,k)=>b.setAttribute('aria-current',k===si))};
+go(0);let tm=setInterval(()=>go(si+1),5000);
+$('dots').onclick=e=>{const b=e.target.closest('[data-s]');if(b){clearInterval(tm);go(+b.dataset.s);tm=setInterval(()=>go(si+1),5000)}};
+const mq=cities.map(c=>`<span>${esc(c)}</span><span>◆</span>`).join('');$('mq').innerHTML=mq+mq;
+const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target)}}),{threshold:.12});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+const cardIO=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add('in');cardIO.unobserve(en.target)}}),{threshold:.1});
+const obsCards=()=>document.querySelectorAll('.card:not(.in)').forEach((c,i)=>{c.classList.add('rv');c.style.transitionDelay=(i%3)*.08+'s';cardIO.observe(c)});
+new MutationObserver(obsCards).observe($('grid'),{childList:true});obsCards();
+const cnt=new IntersectionObserver(es=>es.forEach(en=>{if(!en.isIntersecting)return;cnt.unobserve(en.target);const el=en.target,to=+el.textContent||0;if(!to)return;let k=0;const st=()=>{k++;el.textContent=Math.round(to*k/30);if(k<30)requestAnimationFrame(st)};st()}),{threshold:.6});
+['nAll','nCity'].forEach(i=>cnt.observe($(i)));
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
